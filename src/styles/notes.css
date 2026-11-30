@@ -1,0 +1,203 @@
+/* ==========================================================================
+   FRIENDSHIP NOTES — little reminders for your mirror
+   ========================================================================== */
+
+.notes-section {
+  position: relative;
+  padding: clamp(4.5rem, 9vw, 7.5rem) 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 90% 14%, rgba(243, 223, 225, 0.65), transparent 34%),
+    radial-gradient(circle at 8% 80%, rgba(199, 210, 192, 0.35), transparent 36%),
+    linear-gradient(180deg, #fbf5ee 0%, #fdf8f2 100%);
+}
+
+.notes-section__wash {
+  position: absolute;
+  left: -12%;
+  top: 12%;
+  width: min(65vw, 560px);
+  height: min(65vw, 560px);
+  border: 1px solid rgba(143, 74, 89, 0.07);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.notes-section__dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(143, 74, 89, 0.1) 0.7px, transparent 0.8px);
+  background-size: 21px 21px;
+  mask-image: radial-gradient(circle at 50% 50%, #000, transparent 72%);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: clamp(1rem, 2.4vw, 1.6rem);
+  max-width: 1180px;
+  margin-inline: auto;
+  align-items: stretch;
+}
+
+.notes-cell {
+  min-width: 0;
+  display: flex;
+}
+
+.friendship-note {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 225px;
+  padding: 1.45rem 1.2rem 1.2rem;
+  overflow: hidden;
+  background: var(--cream);
+  border: 1px solid rgba(143, 74, 89, 0.1);
+  border-radius: 3px;
+  box-shadow: 0 14px 30px rgba(76, 45, 48, 0.08), 0 2px 5px rgba(76, 45, 48, 0.03);
+  transform: rotate(var(--rotate, 0deg));
+  transition:
+    transform 0.45s var(--ease),
+    box-shadow 0.45s var(--ease);
+  animation: noteFloat 10s ease-in-out infinite;
+  animation-delay: var(--note-delay, 0s);
+}
+
+@keyframes noteFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+.friendship-note:hover {
+  z-index: 3;
+  transform: rotate(0deg) translateY(-5px);
+  box-shadow: 0 24px 45px rgba(76, 45, 48, 0.13), 0 4px 10px rgba(76, 45, 48, 0.05);
+  animation-play-state: paused;
+}
+
+.friendship-note--blush {
+  background: linear-gradient(160deg, #fffaf4 0%, #faecec 100%);
+}
+
+.friendship-note--lavender {
+  background: linear-gradient(160deg, #fffaf4 0%, #f1eaf5 100%);
+}
+
+.friendship-note--cream {
+  background: linear-gradient(160deg, #fffaf4 0%, #f8efe2 100%);
+}
+
+.friendship-note--sage {
+  background: linear-gradient(160deg, #fffaf4 0%, #edf2ea 100%);
+}
+
+.friendship-note--rose {
+  background: linear-gradient(160deg, #fffaf4 0%, #f6e3e5 100%);
+}
+
+.friendship-note__label {
+  position: relative;
+  z-index: 2;
+  font-size: 0.5rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+}
+
+.friendship-note__text {
+  position: relative;
+  z-index: 2;
+  margin-top: 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.42rem);
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.friendship-note__sign {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding-top: 1.2rem;
+  font-family: var(--font-hand);
+  font-size: 1.02rem;
+  line-height: 1;
+  color: var(--ink-muted);
+}
+
+.friendship-note__sign svg {
+  color: var(--rose);
+}
+
+.friendship-note__line {
+  width: 22px;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.friendship-note__flower {
+  position: absolute;
+  right: -12px;
+  bottom: -18px;
+  width: 92px;
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+
+.notes-footnote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  font-family: var(--font-hand);
+  font-size: clamp(1.15rem, 2.3vw, 1.4rem);
+  line-height: 1.3;
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+.notes-footnote__line {
+  width: 32px;
+  height: 1px;
+  flex: 0 0 auto;
+  background: var(--line-strong);
+}
+
+@media (max-width: 640px) {
+  .notes-grid {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .friendship-note {
+    min-height: 185px;
+    padding: 1.2rem 1rem 1rem;
+  }
+
+  .friendship-note__text {
+    font-size: 1.3rem;
+  }
+
+  .notes-footnote {
+    font-size: 1.05rem;
+  }
+
+  .notes-footnote__line {
+    width: 18px;
+  }
+}

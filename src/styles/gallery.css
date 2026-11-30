@@ -1,0 +1,257 @@
+/* ==========================================================================
+   POLAROID GALLERY — the photo wall
+   ========================================================================== */
+
+.gallery-section {
+  position: relative;
+  padding: clamp(4.5rem, 9vw, 7.5rem) 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(228, 217, 234, 0.5), transparent 36%),
+    radial-gradient(circle at 8% 72%, rgba(243, 223, 225, 0.55), transparent 38%),
+    linear-gradient(180deg, #fbf5ee 0%, #fdf8f2 100%);
+}
+
+.gallery-section__wash {
+  position: absolute;
+  right: -10%;
+  bottom: -20%;
+  width: min(80vw, 700px);
+  height: min(80vw, 700px);
+  border: 1px solid rgba(143, 74, 89, 0.08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.gallery-section__flower {
+  position: absolute;
+  left: 1%;
+  top: 8%;
+  width: clamp(70px, 9vw, 110px);
+  transform: rotate(-18deg);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.9rem, 2.6vw, 1.7rem);
+  align-items: start;
+}
+
+.gallery-cell {
+  min-width: 0;
+}
+
+.gallery-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 7px 7px 12px;
+  background: var(--cream);
+  border: 1px solid rgba(143, 74, 89, 0.08);
+  box-shadow: 0 16px 36px rgba(76, 45, 48, 0.1), 0 2px 6px rgba(76, 45, 48, 0.04);
+  transform: rotate(var(--rotate, 0deg));
+  transition:
+    transform 0.45s var(--ease),
+    box-shadow 0.45s var(--ease);
+  animation: galleryFloat 9s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+  text-align: left;
+}
+
+@keyframes galleryFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -7px;
+  }
+}
+
+.gallery-card:hover,
+.gallery-card:focus-visible {
+  z-index: 3;
+  transform: rotate(0deg) translateY(-6px);
+  box-shadow: 0 26px 50px rgba(76, 45, 48, 0.16), 0 4px 10px rgba(76, 45, 48, 0.06);
+  animation-play-state: paused;
+}
+
+.gallery-card__photo {
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--paper-deep);
+}
+
+.gallery-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-soft);
+}
+
+.gallery-card:hover .gallery-card__photo img {
+  transform: scale(1.035);
+}
+
+.gallery-card__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.65rem 0.35rem 0;
+}
+
+.gallery-card__title {
+  font-family: var(--font-hand);
+  font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+  line-height: 1.05;
+  color: var(--rose-deep);
+}
+
+.gallery-card__note {
+  font-size: 0.48rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.gallery-card__number {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 250, 244, 0.82);
+  font-size: 0.45rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--rose-deep);
+  backdrop-filter: blur(3px);
+}
+
+.gallery-cell--quote {
+  grid-column: span 2;
+}
+
+.gallery-quote {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  height: 100%;
+  padding: clamp(1.6rem, 4vw, 2.4rem);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 250, 244, 0.85), transparent 50%),
+    linear-gradient(145deg, var(--blush-soft), var(--lavender-soft));
+  border: 1px solid rgba(143, 74, 89, 0.12);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  transform: rotate(1.4deg);
+}
+
+.gallery-quote__flower {
+  position: absolute;
+  right: -8px;
+  bottom: -18px;
+  width: 110px;
+  transform: rotate(16deg);
+}
+
+.gallery-quote__mark {
+  position: absolute;
+  top: 0.4rem;
+  left: 1rem;
+  font-family: var(--font-display);
+  font-size: 4.2rem;
+  line-height: 1;
+  color: rgba(143, 74, 89, 0.18);
+}
+
+.gallery-quote blockquote {
+  position: relative;
+  z-index: 1;
+  max-width: 300px;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3.2vw, 1.8rem);
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--rose-ink);
+}
+
+.gallery-quote figcaption {
+  position: relative;
+  z-index: 1;
+  margin-top: 0.7rem;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  color: var(--ink-muted);
+}
+
+.gallery-quote__sign {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.2rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line-strong);
+  font-size: 0.5rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+}
+
+@media (min-width: 720px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.1rem, 2.4vw, 1.8rem);
+  }
+
+  .gallery-card {
+    padding: 8px 8px 14px;
+  }
+
+  .gallery-card__caption {
+    padding: 0.8rem 0.45rem 0;
+  }
+
+  .gallery-cell--quote {
+    grid-column: span 1;
+  }
+
+  .gallery-quote {
+    min-height: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .gallery-card {
+    padding: 5px 5px 9px;
+  }
+
+  .gallery-card__caption {
+    padding: 0.45rem 0.2rem 0;
+  }
+
+  .gallery-card__note {
+    display: none;
+  }
+
+  .gallery-card__number {
+    top: 9px;
+    right: 9px;
+    width: 18px;
+    height: 18px;
+    font-size: 0.4rem;
+  }
+}
